@@ -114,37 +114,37 @@ void extract_mb_type(Macroblock* currMB, Slice* currSlice, int mb_type, uint8** 
   }
 }
 
-// /**
-//  * \param currMB
-//  * \param img_mv the motion vectors, of size (H, W). Each pixel is asigned with a mv.
-//  */
-// void extract_motion_vector(Macroblock* currMB, uint8*** img_mv) {
-//   const int pos_x = currMB->mb_x * MB_BLOCK_SIZE;
-//   const int pos_y = currMB->mb_y * MB_BLOCK_SIZE;
+/**
+ * \param currMB
+ * \param img_mv the motion vectors, of size (H, W). Each pixel is asigned with a mv.
+ */
+void extract_motion_vector(Macroblock* currMB, uint8*** img_mv) {
+  const int pos_x = currMB->mb_x * MB_BLOCK_SIZE;
+  const int pos_y = currMB->mb_y * MB_BLOCK_SIZE;
 
-//   int kk, step_h, step_v;
+  int kk, step_h, step_v;
 
-//   if (currMB->mb_type == P8x8) {
-//     for (int j0 = 0; j0 < 4; j0 += 2) {    // vertical
-//       for (int i0 = 0; i0 < 4; i0 += 2) {  // horizontal
-//         kk = 2 * (j0 >> 1) + (i0 >> 1);
-//         step_h = BLOCK_STEP[currMB->b8mode[kk]][0];
-//         step_v = BLOCK_STEP[currMB->b8mode[kk]][1];
-//         for (int j = j0; j < j0 + 2; j += step_v) {
-//           for (int i = i0; i < i0 + 2; i += step_h) {
-//             // Loop through LIST0 and LIST1
-//             for (int list = LIST_0; list <= LIST_1; list++) {
-//               if ((currMB->b8pdir[kk] == list || currMB->b8pdir[kk] == BI_PRED) && (currMB->b8mode[kk] != 0)) {
-//                 // img_mv[pos_y + ]
-//                 // currMB->p_Vid->dec_picture->motion.mv[list][currMB->block_y + j][currMB->block_x + i][0];
-//               }
-//             }
-//           }
-//         }
-//       }
-//     }
-//   }
-// }
+  if (currMB->mb_type == P8x8) {
+    for (int j0 = 0; j0 < 4; j0 += 2) {    // vertical
+      for (int i0 = 0; i0 < 4; i0 += 2) {  // horizontal
+        kk = 2 * (j0 >> 1) + (i0 >> 1);
+        step_h = BLOCK_STEP[currMB->b8mode[kk]][0];
+        step_v = BLOCK_STEP[currMB->b8mode[kk]][1];
+        for (int j = j0; j < j0 + 2; j += step_v) {
+          for (int i = i0; i < i0 + 2; i += step_h) {
+            // Loop through LIST0 and LIST1
+            for (int list = LIST_0; list <= LIST_1; list++) {
+              if ((currMB->b8pdir[kk] == list || currMB->b8pdir[kk] == BI_PRED) && (currMB->b8mode[kk] != 0)) {
+                // img_mv[pos_y + ]
+                // currMB->p_Vid->dec_picture->motion.mv[list][currMB->block_y + j][currMB->block_x + i][0];
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
 
 void init_inspector(Inspector** inspector, VideoParameters* p_Vid, int num_display) {
   if (!*inspector) {
