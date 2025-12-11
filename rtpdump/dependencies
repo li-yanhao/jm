@@ -1,2 +1,2 @@
-obj/StdAfx.o: StdAfx.cpp StdAfx.h
 obj/rtpdump.o: rtpdump.cpp StdAfx.h
+obj/StdAfx.o: StdAfx.cpp StdAfx.h

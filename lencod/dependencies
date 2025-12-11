@@ -77,17 +77,6 @@ obj/context_ini.o: src/context_ini.c inc/global.h ../lcommon/inc/win32.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
   inc/rc_types.h inc/pred_struct_types.h ../lcommon/inc/ctx_tables.h \
   inc/biariencode.h ../lcommon/inc/memalloc.h
-obj/errdo.o: src/errdo.c inc/global.h ../lcommon/inc/win32.h inc/defines.h \
-  ../lcommon/inc/types.h ../lcommon/inc/typedefs.h inc/parsetcommon.h \
-  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h ../lcommon/inc/memalloc.h \
-  inc/refbuf.h inc/mbuffer.h ../lcommon/inc/enc_statistics.h inc/image.h \
-  inc/errdo.h inc/errdo_mc_prediction.h inc/md_common.h inc/mv_search.h \
-  inc/me_distortion.h
 obj/errdo_mc_prediction.o: src/errdo_mc_prediction.c inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -100,6 +89,17 @@ obj/errdo_mc_prediction.o: src/errdo_mc_prediction.c inc/global.h \
   ../lcommon/inc/enc_statistics.h ../lcommon/inc/mb_access.h \
   inc/macroblock.h inc/block.h inc/macroblock_p444.h inc/errdo.h \
   inc/errdo_mc_prediction.h
+obj/errdo.o: src/errdo.c inc/global.h ../lcommon/inc/win32.h inc/defines.h \
+  ../lcommon/inc/types.h ../lcommon/inc/typedefs.h inc/parsetcommon.h \
+  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h ../lcommon/inc/memalloc.h \
+  inc/refbuf.h inc/mbuffer.h ../lcommon/inc/enc_statistics.h inc/image.h \
+  inc/errdo.h inc/errdo_mc_prediction.h inc/md_common.h inc/mv_search.h \
+  inc/me_distortion.h
 obj/explicit_gop.o: src/explicit_gop.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -313,6 +313,19 @@ obj/loopFilter.o: src/loopFilter.c inc/global.h ../lcommon/inc/win32.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
   inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
   ../lcommon/inc/enc_statistics.h ../lcommon/inc/mb_access.h
+obj/macroblock_P444.o: src/macroblock_P444.c inc/contributors.h inc/global.h \
+  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
+  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
+  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h ../lcommon/inc/blk_prediction.h \
+  inc/mbuffer.h ../lcommon/inc/enc_statistics.h inc/mc_prediction.h \
+  inc/md_common.h inc/mv_search.h inc/me_distortion.h inc/rdopt.h \
+  inc/rdopt_coding_state.h inc/macroblock.h inc/block.h \
+  inc/macroblock_p444.h
 obj/macroblock.o: src/macroblock.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -330,19 +343,6 @@ obj/macroblock.o: src/macroblock.c inc/contributors.h inc/global.h \
   inc/symbol.h inc/conformance.h inc/md_common.h inc/mv_search.h \
   inc/me_distortion.h ../lcommon/inc/mv_prediction.h inc/rdopt.h \
   inc/rdopt_coding_state.h ../lcommon/inc/transform.h
-obj/macroblock_P444.o: src/macroblock_P444.c inc/contributors.h inc/global.h \
-  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
-  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
-  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h ../lcommon/inc/blk_prediction.h \
-  inc/mbuffer.h ../lcommon/inc/enc_statistics.h inc/mc_prediction.h \
-  inc/md_common.h inc/mv_search.h inc/me_distortion.h inc/rdopt.h \
-  inc/rdopt_coding_state.h inc/macroblock.h inc/block.h \
-  inc/macroblock_p444.h
 obj/mb_access.o: src/mb_access.c inc/global.h ../lcommon/inc/win32.h \
   inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
   inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -465,19 +465,6 @@ obj/me_distortion.o: src/me_distortion.c inc/contributors.h inc/global.h \
   ../lcommon/inc/enc_statistics.h ../lcommon/inc/memalloc.h \
   ../lcommon/inc/mb_access.h inc/refbuf.h inc/mv_search.h \
   inc/me_distortion.h
-obj/me_epzs.o: src/me_epzs.c inc/contributors.h inc/global.h \
-  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
-  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
-  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
-  ../lcommon/inc/enc_statistics.h ../lcommon/inc/memalloc.h \
-  ../lcommon/inc/mb_access.h inc/refbuf.h inc/macroblock.h inc/block.h \
-  inc/macroblock_p444.h inc/me_distortion.h inc/me_epzs.h \
-  inc/me_epzs_common.h inc/mv_search.h
 obj/me_epzs_common.o: src/me_epzs_common.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -505,6 +492,19 @@ obj/me_epzs_int.o: src/me_epzs_int.c inc/contributors.h inc/global.h \
   inc/macroblock_p444.h inc/me_distortion.h inc/me_epzs.h \
   inc/me_epzs_common.h inc/mv_search.h
 obj/me_epzs_sub.o: src/me_epzs_sub.c inc/contributors.h inc/global.h \
+  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
+  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
+  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
+  ../lcommon/inc/enc_statistics.h ../lcommon/inc/memalloc.h \
+  ../lcommon/inc/mb_access.h inc/refbuf.h inc/macroblock.h inc/block.h \
+  inc/macroblock_p444.h inc/me_distortion.h inc/me_epzs.h \
+  inc/me_epzs_common.h inc/mv_search.h
+obj/me_epzs.o: src/me_epzs.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
   ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -687,15 +687,6 @@ obj/q_offsets.o: src/q_offsets.c inc/global.h ../lcommon/inc/win32.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
   inc/rc_types.h inc/pred_struct_types.h ../lcommon/inc/memalloc.h \
   inc/q_matrix.h inc/q_offsets.h
-obj/quant4x4.o: src/quant4x4.c inc/contributors.h inc/global.h \
-  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
-  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
-  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/quant4x4.h
 obj/quant4x4_around.o: src/quant4x4_around.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -732,7 +723,7 @@ obj/quant4x4_trellis.o: src/quant4x4_trellis.c inc/contributors.h \
   ../lcommon/inc/enc_statistics.h ../lcommon/inc/mb_access.h inc/vlc.h \
   ../lcommon/inc/transform.h inc/mc_prediction.h inc/q_offsets.h \
   inc/q_matrix.h inc/quant4x4.h inc/rdoq.h
-obj/quant8x8.o: src/quant8x8.c inc/contributors.h inc/global.h \
+obj/quant4x4.o: src/quant4x4.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
   ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -740,7 +731,7 @@ obj/quant8x8.o: src/quant8x8.c inc/contributors.h inc/global.h \
   ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
   ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/quant8x8.h
+  inc/rc_types.h inc/pred_struct_types.h inc/quant4x4.h
 obj/quant8x8_around.o: src/quant8x8_around.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -777,7 +768,7 @@ obj/quant8x8_trellis.o: src/quant8x8_trellis.c inc/contributors.h \
   ../lcommon/inc/enc_statistics.h ../lcommon/inc/mb_access.h inc/vlc.h \
   ../lcommon/inc/transform.h inc/mc_prediction.h inc/q_offsets.h \
   inc/q_matrix.h inc/quant8x8.h inc/rdoq.h
-obj/quantChroma.o: src/quantChroma.c inc/contributors.h inc/global.h \
+obj/quant8x8.o: src/quant8x8.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
   ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -785,8 +776,7 @@ obj/quantChroma.o: src/quantChroma.c inc/contributors.h inc/global.h \
   ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
   ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/quant4x4.h \
-  inc/quantChroma.h
+  inc/rc_types.h inc/pred_struct_types.h inc/quant8x8.h
 obj/quantChroma_around.o: src/quantChroma_around.c inc/contributors.h \
   inc/global.h ../lcommon/inc/win32.h inc/defines.h \
   ../lcommon/inc/types.h ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -817,6 +807,16 @@ obj/quantChroma_trellis.o: src/quantChroma_trellis.c inc/contributors.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
   inc/rc_types.h inc/pred_struct_types.h inc/q_matrix.h inc/quant4x4.h \
   inc/quantChroma.h inc/rdoq.h
+obj/quantChroma.o: src/quantChroma.c inc/contributors.h inc/global.h \
+  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
+  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
+  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h inc/quant4x4.h \
+  inc/quantChroma.h
 obj/ratectl.o: src/ratectl.c inc/global.h ../lcommon/inc/win32.h \
   inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
   inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -835,6 +835,19 @@ obj/rc_quadratic.o: src/rc_quadratic.c inc/global.h ../lcommon/inc/win32.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
   inc/rc_types.h inc/pred_struct_types.h inc/ratectl.h \
   inc/rc_quadratic.h
+obj/rd_intra_jm_low.o: src/rd_intra_jm_low.c inc/global.h \
+  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
+  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
+  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
+  ../lcommon/inc/enc_statistics.h inc/macroblock.h inc/block.h \
+  inc/macroblock_p444.h ../lcommon/inc/mb_access.h \
+  inc/rdopt_coding_state.h inc/mode_decision.h inc/rdopt.h \
+  inc/rd_intra_jm.h inc/q_around.h inc/intra4x4.h inc/intra8x8.h
 obj/rd_intra_jm.o: src/rd_intra_jm.c inc/global.h ../lcommon/inc/win32.h \
   inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
   inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -862,19 +875,6 @@ obj/rd_intra_jm444.o: src/rd_intra_jm444.c inc/global.h \
   inc/macroblock_p444.h ../lcommon/inc/mb_access.h \
   inc/rdopt_coding_state.h inc/mode_decision.h inc/rdopt.h \
   inc/rd_intra_jm.h inc/q_around.h inc/intra4x4.h
-obj/rd_intra_jm_low.o: src/rd_intra_jm_low.c inc/global.h \
-  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
-  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
-  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
-  ../lcommon/inc/enc_statistics.h inc/macroblock.h inc/block.h \
-  inc/macroblock_p444.h ../lcommon/inc/mb_access.h \
-  inc/rdopt_coding_state.h inc/mode_decision.h inc/rdopt.h \
-  inc/rd_intra_jm.h inc/q_around.h inc/intra4x4.h inc/intra8x8.h
 obj/rd_pic_coding.o: src/rd_pic_coding.c inc/global.h ../lcommon/inc/win32.h \
   inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
   inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -886,6 +886,16 @@ obj/rd_pic_coding.o: src/rd_pic_coding.c inc/global.h ../lcommon/inc/win32.h \
   ../lcommon/inc/enc_statistics.h inc/rc_quadratic.h inc/wp.h \
   inc/wp_lms.h inc/wp_mcprec.h inc/wp_mciter.h inc/pred_struct.h \
   inc/explicit_seq.h
+obj/rdopt_coding_state.o: src/rdopt_coding_state.c inc/global.h \
+  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
+  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
+  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h inc/rdopt_coding_state.h \
+  inc/cabac.h
 obj/rdopt.o: src/rdopt.c inc/global.h ../lcommon/inc/win32.h inc/defines.h \
   ../lcommon/inc/types.h ../lcommon/inc/typedefs.h inc/parsetcommon.h \
   ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -903,27 +913,6 @@ obj/rdopt.o: src/rdopt.c inc/global.h ../lcommon/inc/win32.h inc/defines.h \
   inc/block.h inc/macroblock_p444.h inc/symbol.h inc/q_offsets.h \
   inc/conformance.h inc/errdo.h inc/mv_search.h inc/md_common.h \
   inc/me_distortion.h inc/md_distortion.h
-obj/rdopt_coding_state.o: src/rdopt_coding_state.c inc/global.h \
-  ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
-  ../lcommon/inc/typedefs.h inc/parsetcommon.h \
-  ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/rdopt_coding_state.h \
-  inc/cabac.h
-obj/rdoq.o: src/rdoq.c inc/contributors.h inc/global.h ../lcommon/inc/win32.h \
-  inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
-  inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
-  ../lcommon/inc/enc_statistics.h inc/fmo.h inc/macroblock.h inc/block.h \
-  inc/macroblock_p444.h ../lcommon/inc/mb_access.h inc/rdopt.h \
-  inc/rdopt_coding_state.h inc/rdoq.h inc/mv_search.h
 obj/rdoq_cabac.o: src/rdoq_cabac.c inc/contributors.h inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -947,6 +936,17 @@ obj/rdoq_cavlc.o: src/rdoq_cavlc.c inc/contributors.h inc/global.h \
   inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
   ../lcommon/inc/enc_statistics.h inc/fmo.h inc/macroblock.h inc/block.h \
   inc/macroblock_p444.h ../lcommon/inc/mb_access.h inc/rdoq.h
+obj/rdoq.o: src/rdoq.c inc/contributors.h inc/global.h ../lcommon/inc/win32.h \
+  inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
+  inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
+  ../lcommon/inc/enc_statistics.h inc/fmo.h inc/macroblock.h inc/block.h \
+  inc/macroblock_p444.h ../lcommon/inc/mb_access.h inc/rdopt.h \
+  inc/rdopt_coding_state.h inc/rdoq.h inc/mv_search.h
 obj/rdpicdecision.o: src/rdpicdecision.c inc/global.h ../lcommon/inc/win32.h \
   inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
   inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
@@ -1014,21 +1014,6 @@ obj/symbol.o: src/symbol.c inc/global.h ../lcommon/inc/win32.h inc/defines.h \
   ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
   ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
   inc/rc_types.h inc/pred_struct_types.h inc/symbol.h
-obj/transform8x8.o: src/transform8x8.c inc/global.h ../lcommon/inc/win32.h \
-  inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
-  inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
-  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
-  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
-  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
-  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
-  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
-  ../lcommon/inc/enc_statistics.h ../lcommon/inc/mb_access.h \
-  ../lcommon/inc/blk_prediction.h inc/elements.h inc/vlc.h \
-  inc/transform8x8.h ../lcommon/inc/transform.h inc/macroblock.h \
-  inc/block.h inc/macroblock_p444.h inc/symbol.h inc/mc_prediction.h \
-  inc/md_distortion.h inc/quant8x8.h inc/rdoq.h inc/q_matrix.h \
-  inc/q_offsets.h inc/rdopt.h inc/rdopt_coding_state.h inc/md_common.h \
-  inc/mv_search.h inc/me_distortion.h inc/intra8x8.h
 obj/transform8x8_H444.o: src/transform8x8_H444.c inc/global.h \
   ../lcommon/inc/win32.h inc/defines.h ../lcommon/inc/types.h \
   ../lcommon/inc/typedefs.h inc/parsetcommon.h \
@@ -1042,6 +1027,21 @@ obj/transform8x8_H444.o: src/transform8x8_H444.c inc/global.h \
   inc/elements.h inc/vlc.h inc/transform8x8.h ../lcommon/inc/transform.h \
   inc/macroblock.h inc/block.h inc/macroblock_p444.h inc/symbol.h \
   inc/mc_prediction.h inc/quant8x8.h inc/rdoq.h inc/q_matrix.h \
+  inc/q_offsets.h inc/rdopt.h inc/rdopt_coding_state.h inc/md_common.h \
+  inc/mv_search.h inc/me_distortion.h inc/intra8x8.h
+obj/transform8x8.o: src/transform8x8.c inc/global.h ../lcommon/inc/win32.h \
+  inc/defines.h ../lcommon/inc/types.h ../lcommon/inc/typedefs.h \
+  inc/parsetcommon.h ../lcommon/inc/ifunctions.h ../lcommon/inc/frame.h \
+  ../lcommon/inc/io_video.h ../lcommon/inc/io_image.h \
+  ../lcommon/inc/nalucommon.h ../lcommon/inc/params.h \
+  ../lcommon/inc/vui_params.h ../lcommon/inc/distortion.h \
+  ../lcommon/inc/lagrangian.h ../lcommon/inc/quant_params.h \
+  inc/rc_types.h inc/pred_struct_types.h inc/image.h inc/mbuffer.h \
+  ../lcommon/inc/enc_statistics.h ../lcommon/inc/mb_access.h \
+  ../lcommon/inc/blk_prediction.h inc/elements.h inc/vlc.h \
+  inc/transform8x8.h ../lcommon/inc/transform.h inc/macroblock.h \
+  inc/block.h inc/macroblock_p444.h inc/symbol.h inc/mc_prediction.h \
+  inc/md_distortion.h inc/quant8x8.h inc/rdoq.h inc/q_matrix.h \
   inc/q_offsets.h inc/rdopt.h inc/rdopt_coding_state.h inc/md_common.h \
   inc/mv_search.h inc/me_distortion.h inc/intra8x8.h
 obj/vlc.o: src/vlc.c inc/contributors.h inc/global.h ../lcommon/inc/win32.h \

@@ -30,8 +30,9 @@ typedef struct inspector
   int pic_type;
 
   int num_pic_stream;
-  int num_display;
-  int poc_offset;
+  // int num_display;    
+  int poc_offset;    
+  int picture_order;  // to capture the picture order in each GOP
 
   uint8 is_exported;
 
@@ -44,11 +45,10 @@ void extract_mb_type(Macroblock* currMB, Slice* currSlice, int mb_type, uint8** 
 
 
 void inspect_pic_type(Inspector* inspector, int type);
-void init_inspector(Inspector** inspector, VideoParameters* p_Vid, int num_display);
+void init_inspector(Inspector** inspector, VideoParameters* p_Vid);
 void free_inspector(Inspector** inspector);
 int export_from_inspector(Inspector* inspector);
 void inspect_poc_offset(Inspector* inspector, int offset);
-
 
 void save_mb_type(int mb_type);
 void inspect_set_savedir(char* location);

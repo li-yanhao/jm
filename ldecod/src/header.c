@@ -853,11 +853,16 @@ int dumppoc(VideoParameters *p_Vid)
  */
 int picture_order(VideoParameters *p_Vid)
 {
-  if (p_Vid->field_pic_flag==0) // is a frame
+  if (p_Vid->field_pic_flag==0){ // is a frame
+    printf("Frame POC: %d\n", p_Vid->framepoc);
     return p_Vid->framepoc;
-  else if (p_Vid->bottom_field_flag == FALSE) // top field
+  }
+  else if (p_Vid->bottom_field_flag == FALSE) { // top field
+    printf("Top POC: %d\n", p_Vid->toppoc);
     return p_Vid->toppoc;
-  else // bottom field
+  } else { // bottom field
+    printf("Bottom POC: %d\n", p_Vid->bottompoc);
     return p_Vid->bottompoc;
+  }
 }
 

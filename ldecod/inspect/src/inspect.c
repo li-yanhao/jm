@@ -146,7 +146,7 @@ void extract_motion_vector(Macroblock* currMB, uint8*** img_mv) {
   }
 }
 
-void init_inspector(Inspector** inspector, VideoParameters* p_Vid, int num_display) {
+void init_inspector(Inspector** inspector, VideoParameters* p_Vid) {
   if (!*inspector) {
     *inspector = (Inspector*)calloc(1, sizeof(Inspector));
   }
@@ -155,7 +155,13 @@ void init_inspector(Inspector** inspector, VideoParameters* p_Vid, int num_displ
   (*inspector)->width = p_Vid->width;
   (*inspector)->channel = 3;
   (*inspector)->num_pic_stream = p_Vid->dec_picture->frame_id;
-  (*inspector)->num_display = num_display + (*inspector)->poc_offset;
+  // (*inspector)->num_display = num_display + (*inspector)->poc_offset;  // ATTENTION! num_display is incorrect for some videos. 
+
+  // (*inspector)->num_display = p_Vid->dec_picture->frame_poc + (*inspector)->poc_offset;  // This is neither correct
+
+  (*inspector)->picture_order = p_Vid->framepoc;
+
+  // printf("Debug: num_display = %d, poc_offset = %d\n", num_display, (*inspector)->poc_offset);
 
   if (!(*inspector)->residual) {
     get_mem3Dfloat(&((*inspector)->residual), 3, p_Vid->height, p_Vid->width);
@@ -202,14 +208,14 @@ void free_inspector(Inspector** inspector) {
   }
 }
 
-void inspect_pic_type(Inspector* inspector, int type) { inspector->pic_type = type; }
+void inspect_pic_type(Inspector* inspector, int type) {
+  inspector->pic_type = type;
+}
 
 int export_from_inspector(Inspector* inspector) {
-  printf("export_from_inspector(): \n");
 
   if (inspector && inspector->is_exported == 0) {
-    printf("num_stream=%d, num_display=%d \n", inspector->num_pic_stream, inspector->num_display);
-    
+    // printf("num_stream=%d, num_display=%d \n", inspector->num_pic_stream, inspector->num_display);
     // float* data = &(inspector->residual[0][0][0]);
 
     char pic_type = '\0';
@@ -238,22 +244,19 @@ int export_from_inspector(Inspector* inspector) {
     if (strcmp(g_save_dir, "\0") == 0) {
       strcpy(g_save_dir, ".");
     }
-    sprintf(fname, "%s/imgY_d%04d_s%04d_%c.npy", g_save_dir, inspector->num_display, inspector->num_pic_stream,
-            pic_type);
+    
+    sprintf(fname, "%s/imgY_s%06d_p%06d_%c.tiff", g_save_dir, inspector->num_pic_stream, inspector->picture_order, pic_type);
     iio_write_image_float(fname, &(inspector->residual[0][0][0]), inspector->width, inspector->height);
 
-    sprintf(fname, "%s/imgU_d%04d_s%04d_%c.npy", g_save_dir, inspector->num_display, inspector->num_pic_stream, 
-            pic_type);
+    sprintf(fname, "%s/imgU_s%06d_p%06d_%c.tiff", g_save_dir, inspector->num_pic_stream, inspector->picture_order, pic_type);
     iio_write_image_float(fname, &(inspector->residual[1][0][0]), inspector->width, inspector->height);
 
-    sprintf(fname, "%s/imgV_d%04d_s%04d_%c.npy", g_save_dir, inspector->num_display, inspector->num_pic_stream, 
-            pic_type);
+    sprintf(fname, "%s/imgV_s%06d_p%06d_%c.tiff", g_save_dir, inspector->num_pic_stream, inspector->picture_order, pic_type);
     iio_write_image_float(fname, &(inspector->residual[2][0][0]), inspector->width, inspector->height);
 
-    sprintf(fname, "%s/imgMBtype_d%04d_s%04d_%c.png", g_save_dir, inspector->num_display, inspector->num_pic_stream, 
-            pic_type);
-    iio_write_image_uint8_matrix(fname, inspector->img_type, inspector->width, inspector->height);
-    printf("img_*.npy is created. \n");
+    // sprintf(fname, "%s/imgMBtype_s%06d_p%06d_%c.png", g_save_dir, inspector->num_pic_stream, inspector->picture_order, 
+    //         pic_type);
+    // iio_write_image_uint8_matrix(fname, inspector->img_type, inspector->width, inspector->height);
 
     inspector->is_exported = 1;
 
